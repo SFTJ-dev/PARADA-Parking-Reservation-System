@@ -1,83 +1,781 @@
-/* PARADA – starter CSS
-   Layout and basic usability only. Finish the TODO sections yourself. */
 :root {
-    --bg: #f4f4f4;
-    --ink: #242424;
-    --line: #bdbdbd;
-    /* TODO: choose and add your theme colors */
+  --bg: #e7e9e5;
+  --panel: #d7dcd8;
+  --white: #fcfdfa;
+  --ink: #202523;
+  --muted: #626b65;
+  --yellow: #eab83f;
+  --line: #cbd0ca;
 }
-[hidden] { display: none !important; }
-body { margin: 0; color: var(--ink); background: var(--bg); font: 14px Arial, sans-serif; }
-button, a { cursor: pointer; }
-button:disabled { cursor: not-allowed; opacity: .55; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #555; outline-offset: 3px; }
-.muted { color: #666; }
-.brand { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.brand img { width: 36px; height: 36px; }
-/* CSS-1: Header, nav links, active and hover styles */
-.header { padding: 8px; }
-.navLinks { display: flex; gap: 12px; }
-.navAct.activeNav { text-decoration: underline; }
-.navIcon { display: none; }
-.profileText b, .profileText small { display: block; }
-.notifPanel { position: absolute; right: 0; top: 100%; z-index: 10; width: min(300px, 85vw); background: white; border: 1px solid var(--line); }
-.notifDot { position: absolute; right: 0; top: 0; width: 7px; height: 7px; background: #555; }
-/* CSS-2: Panels, headings, mini cards, badges, spacing */
-.pageHeading { margin: 18px 0; }
-.dashboardGrid { grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); }
-.panel { min-width: 0; border: 1px solid var(--line); padding: 8px; }
-.currentPanel { grid-column: 1 / -1; }
-/* CSS-3: Buttons. Only basic outlines are provided. Add color, padding,
-   radius, size, hover, active and disabled design. */
-.primaryBtn, .whiteBtn, .dangerBtn, .demoBtn, .zoneBtn, .circleBtn, .profile {
-    border: 1px solid var(--line);
-    background: white;
+
+* {
+  box-sizing: border-box;
 }
-.zoneBtn.activeZone { text-decoration: underline; }
-.textLink { text-decoration: underline; }
-/* CSS-4: Forms. Tailwind resets native input styling, so keep a basic border. */
-label { display: block; }
-input:not([type=checkbox]), select { display: block; width: 100%; min-width: 0; border: 1px solid var(--line); background: white; }
-/* CSS-5: Parking grid – layout is supplied, improve all visual states. */
-.parkingLot { border: 1px solid var(--line); }
-.parkingRow { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.parkingSlot { min-width: 0; height: 95px; position: relative; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
-.parkingSlot.selected { outline: 2px solid #555; outline-offset: -2px; }
-.parkingSlot img { width: 65%; height: 82%; object-fit: contain; }
-.parkingSlot.occupied small { position: absolute; bottom: 1px; font-size: 9px; }
-.road { height: 22px; text-align: center; }
-.lotFooter { display: flex; justify-content: space-between; }
-.legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid #555; }
-.legendOccupied { background: #999; }
-.legendSelected { background: #ddd; }
-.slotBar { display: grid; grid-template-columns: repeat(24, minmax(0,1fr)); gap: 2px; }
-.slotBar span { height: 28px; border: 1px solid var(--line); }
-.slotBar span.filled { background: #777; }
-/* CSS-6: Login layout, form messages and other details. */
-.authLayout { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.authArt { min-height: 500px; }
-.authForm { display: grid; align-items: center; }
-.authMobile { display: none; }
-.authParking { display: grid; grid-template-columns: repeat(4,1fr); max-width: 460px; }
-.authParking div { height: 100px; border: 1px solid var(--line); display: grid; place-items: center; }
-.authParking img { height: 85px; }
-.formMessage { color: #8b3029; }
-.formMessage:empty { display: none; }
-.formMessage.success { color: #32643c; }
-/* CSS-7: Build the Campus, Ticket, History and Settings page styles. */
-/* CSS-8: Responsive layout foundation. Improve mobile spacing and buttons. */
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #887021;
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+  color: #616b62;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 22px;
+  letter-spacing: -1.3px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+}
+
+.brand span {
+  color: #ae7e13;
+  margin-left: -6px;
+}
+
+.siteNav {
+  background: white;
+  padding: 10px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.navAct {
+  padding: 12px 17px;
+  border-radius: 30px;
+  color: #616963;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.navAct:hover {
+  background: #e0e4df;
+}
+
+.navAct.activeNav {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navIcon {
+  display: none;
+}
+
+.notificationBell {
+  background: white;
+  border: 1px solid #e0e4df;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  background: #d7e4d1;
+  width: 40px;
+  height: 40px;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.profileText b,
+.profileText small {
+  display: block;
+  max-width: 105px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profileText b {
+  font-size: 12px;
+}
+
+.profileText small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.notifDot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
+.notifPanel {
+  position: absolute;
+  right: 0;
+  top: 55px;
+  z-index: 10;
+  width: min(310px, 85vw);
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px #2222;
+}
+
+.notice {
+  padding: 10px 0;
+  border-top: 1px solid #e9ece7;
+  font-size: 13px;
+}
+
+.pageIntro {
+  padding: 26px 3px 20px;
+}
+
+.pageIntro h1 {
+  font-size: clamp(27px, 3vw, 40px);
+  letter-spacing: -1.7px;
+  font-weight: 600;
+  margin: 6px 0;
+  line-height: 1.1;
+}
+
+.dateBadge {
+  background: #f5f6f2;
+  border: 1px solid white;
+  padding: 10px 15px;
+  border-radius: 25px;
+  color: #4f5852;
+}
+
+.dashboardGrid {
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  grid-template-rows: auto max-content 1fr auto;
+}
+
+.dashboardGrid > .pageIntro {
+  grid-column: 1 / -1;
+  margin-bottom: -16px;
+}
+
+.parkingMap {
+  grid-column: 1;
+  grid-row: 2 / 4;
+}
+
+.availabilitySummary {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.reservationPane {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+}
+
+.reservationGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+
+.reservationGrid > .selectedInfo,
+.reservationGrid > .plateField,
+.reservationGrid > button,
+.reservationGrid > p {
+  grid-column: 1 / -1;
+}
+
+.parkingSheet {
+  background: #f5f5f5;
+  padding: 12px;
+  min-width: 0;
+}
+
+.parkingSheet h2 {
+  font-size: 21px;
+  letter-spacing: -0.65px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f4f6f2;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.liveBadge > span:first-child {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6e9766;
+}
+
+.zoneBtn {
+  border-radius: 25px;
+  padding: 11px 4px;
+  background: var(--white);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.zoneBtn.activeZone {
+  outline: 1px solid #777;
+}
+
+.parkingLot {
+  background: var(--white);
+  padding: 14px 15px 10px;
+}
+
+.lotHeader {
+  padding: 0 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.parkingRow {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-bottom: 1px solid #dce0da;
+  border-left: 1px solid #dce0da;
+}
+
+.parkingSlot {
+  min-width: 0;
+  height: clamp(78px, 9vw, 123px);
+  position: relative;
+  border-right: 1px solid #dce0da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #737b75;
+  font-size: 13px;
+  background: #fcfdfa;
+}
+
+.parkingSlot:hover:not(:disabled) {
+  background: #fff4d4;
+}
+
+.parkingSlot.occupied {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.parkingSlot.selected {
+  outline: 2px solid #777;
+  outline-offset: -2px;
+}
+
+.parkingSlot img {
+  width: 65%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(2px 3px 3px #0003);
+}
+
+.parkingSlot.occupied small {
+  position: absolute;
+  bottom: 3px;
+  font-size: 9px;
+  color: #707973;
+}
+
+.road {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a3aba3;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.road:before,
+.road:after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed #d5d9d2;
+}
+
+.lotFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #879087;
+  letter-spacing: 1px;
+  padding: 10px 2px 0;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #505a52;
+}
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid #aab3aa;
+}
+
+.legendFree {
+  background: white;
+}
+
+.legendOccupied {
+  background: #8f9b91;
+}
+
+.legendSelected {
+  background: var(--yellow);
+}
+
+.freeSpaceCount {
+  font-size: 43px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.slotBar {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.slotBar span {
+  background: var(--white);
+  border-radius: 5px;
+  height: 38px;
+}
+
+.slotBar span.filled {
+  background: var(--yellow);
+}
+
+.zoneTotals {
+  background: #f6f8f4;
+  border-radius: 13px;
+  padding: 10px 13px;
+}
+
+.zoneTotals b {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.selectedInfo {
+  background: #f6f8f4;
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+}
+
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px solid #dce1da;
+  background: #fafcf8;
+  color: var(--ink);
+  font-size: 14px;
+  margin-top: 5px;
+  min-width: 0;
+}
+
+.submitAction,
+.secondaryAction,
+.dangerBtn,
+.demoBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 25px;
+  font-weight: 600;
+  min-height: 42px;
+  padding: 11px 17px;
+  text-align: center;
+}
+
+.submitAction {
+  background: #dedede;
+  color: #222;
+}
+
+.secondaryAction {
+  background: var(--white);
+  border: 1px solid #e0e4dd;
+}
+
+.secondaryAction:hover {
+  background: #e9ede6;
+}
+
+.dangerBtn {
+  background: #f2d5d0;
+  color: #862f29;
+}
+
+.demoBtn {
+  border: 1px dashed #a4aca3;
+  color: #586257;
+}
+
+.activeReservation {
+  grid-column: 1 / -1;
+  background: #eff2ec;
+}
+
+.footer {
+  margin: 20px 4px 0;
+  color: #727c73;
+  font-size: 11px;
+}
+
+.demoBanner {
+  margin-top: 10px;
+  padding: 9px 13px;
+  background: #fff1c9;
+  border-radius: 12px;
+  color: #66551e;
+  font-size: 12px;
+}
+
+.textLink {
+  color: #775b10;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.formMessage {
+  font-size: 13px;
+  color: #8b3029;
+  margin-top: 7px;
+}
+
+.formMessage:empty {
+  display: none;
+}
+
+.formMessage.success {
+  color: #32643c;
+}
+
+.authLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.authArt {
+  background: #e5e5e5;
+  min-height: 590px;
+}
+
+.authArt h1 {
+  letter-spacing: -2px;
+  line-height: 1.04;
+}
+
+.accountAccess {
+  display: grid;
+  align-content: center;
+  background: #f8faf6;
+  border-radius: 25px;
+}
+
+.authMobile {
+  display: none;
+}
+
+.authParking {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 460px;
+  background: #f9fbf6;
+  border-radius: 18px;
+  padding: 15px;
+}
+
+.authParking div {
+  height: 140px;
+  border-right: 1px solid #dce1d9;
+  display: grid;
+  place-items: center;
+}
+
+.authParking div:first-child {
+  border-left: 1px solid #dce1d9;
+}
+
+.authParking img {
+  height: 100px;
+}
+
+.orLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7b857a;
+  font-size: 12px;
+}
+
+.orLine:before,
+.orLine:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #dce1d9;
+}
+
+.googleG {
+  color: #4285f4;
+  font-weight: 800;
+  font-size: 18px;
+}
+
 @media (max-width: 950px) {
-    .dashboardGrid { grid-template-columns: minmax(0,1fr); }
-    .currentPanel { grid-column: auto; }
-    .profileText { display: none; }
+  .profileText {
+    display: none;
+  }
+
+  .navAct {
+    padding: 11px 12px;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .parkingMap,
+  .availabilitySummary,
+  .reservationPane {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .activeReservation {
+    grid-column: auto;
+  }
+
+  .parkingSlot {
+    height: 105px;
+  }
 }
+
 @media (max-width: 700px) {
-    .navLinks { position: fixed; bottom: 0; left: 0; right: 0; background: white; z-index: 20; justify-content: space-around; padding: 8px 2px; gap: 2px; }
-    .navAct { font-size: 10px; text-align: center; }
-    .navIcon { display: block; }
-    .appShell { padding-bottom: 60px; }
-    .parkingSlot { height: 70px; }
-    .authLayout { grid-template-columns: 1fr; }
-    .authArt { display: none; }
-    .authMobile { display: flex; }
+  .siteNav {
+    padding: 8px 12px;
+  }
+
+  .navLinks {
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    justify-content: space-around;
+    background: #f6f8f4;
+    padding: 8px 4px max(8px, env(safe-area-inset-bottom));
+    border-top: 1px solid #d8ded6;
+  }
+
+  .navAct {
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 8px;
+    border-radius: 12px;
+  }
+
+  .navIcon {
+    display: block;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .appShell {
+    padding-bottom: 85px;
+  }
+
+  .parkingSheet {
+    padding: 12px;
+  }
+
+  .parkingLot {
+    padding: 10px 8px;
+  }
+
+  .parkingSlot {
+    height: 74px;
+    font-size: 11px;
+  }
+
+  .parkingSlot.occupied small {
+    font-size: 8px;
+  }
+
+  .authLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .authArt {
+    display: none;
+  }
+
+  .authMobile {
+    display: flex;
+  }
+
+  .pageIntro {
+    padding-top: 20px;
+  }
+
+  .zoneBtn {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+#logoutBtn {
+  display: block;
+  width: max-content;
+  margin: 8px 0 0;
+}
+
+.accountAccess > * {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.parkingMap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  align-content: start;
+  column-gap: 0.75rem;
+}
+
+.lotTitle {
+  grid-area: 1 / 1;
+}
+.lotHint {
+  grid-area: 2 / 1;
+}
+.parkingMap .liveBadge {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
+}
+
+#zoneTabs {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+}
+.parkingMap .parkingLot,
+.parkingMap .legend {
+  grid-column: 1 / -1;
+}
+
+.availabilitySummary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.5rem;
+  align-items: center;
+}
+.overviewHeading {
+  grid-area: 1 / 1 / 2 / 3;
+}
+.overviewDots {
+  grid-area: 1 / 2;
+  justify-self: end;
+}
+.spaceTally,
+#slotBarFill {
+  grid-column: 1 / -1;
 }
