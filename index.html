@@ -25,7 +25,7 @@
             <p class="eyebrow">WELCOME TO PARADA</p>
             <h2 id="authTitle" class="text-3xl font-semibold mt-2">Log in to your account</h2>
             <p id="authSubtitle" class="muted mt-2 mb-6">Enter your details to continue.</p>
-            <form id="campusAccountForm" class="grid gap-4">
+            <form id="authForm" class="grid gap-4">
                 <label id="nameField" hidden>Full name
                     <input id="authName" autocomplete="name" maxlength="60" placeholder="Juan Dela Cruz">
                 </label>
@@ -36,7 +36,7 @@
                     <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
                 </label>
                 <button type="button" id="resetPassword" class="textLink justify-self-end text-sm">Forgot password?</button>
-                <button id="accountSubmitBtn" class="submitAction" type="submit">Log in</button>
+                <button id="authSubmit" class="submitAction" type="submit">Log in</button>
             </form>
 
             <!--eto yung sa demo acc-->
@@ -111,7 +111,7 @@
                     <h2>Book your parking</h2>
                     <p class="muted text-sm mt-1 mb-4">Reserve a space for your current visit.</p>
 
-                    <form id="parkingReservationForm" class="reservationGrid grid">
+                    <form id="bookingForm" class="reservationGrid grid">
                         <div class="selectedInfo flex items-center justify-between gap-2"><span class="muted text-sm">Selected space</span><b id="selectedSlot">Select a slot</b></div>
                         <label class="plateField">Plate number
                             <input id="plate" required maxlength="12" placeholder="ABC 1234" autocomplete="off">
@@ -122,7 +122,7 @@
                         <label>Expected exit
                             <input id="exitTime" type="time" required>
                         </label>
-                        <button id="reserveParkingBtn" class="submitAction" type="submit" disabled>Reserve parking <span>→</span></button>
+                        <button id="bookBtn" class="submitAction" type="submit" disabled>Reserve parking <span>→</span></button>
                         <p id="bookingHint" class="muted text-xs">Choose a free slot on the parking map.</p>
                     </form>
                 </div>
