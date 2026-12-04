@@ -1,9 +1,6 @@
 // PARKING DATA
-const zones = ['A', 'B', 'C', 'D'];
-const slotsPerZone = 24; // sample number muna, not actual campus capacity
-const totalSlots = zones.length * slotsPerZone;
-const demoOccupied = ['A01','A04','A07','A08','A09','A11','A13','A16','A17','A21','A23','B02','B04','B06','B09','B14','B18','C01','C05','C11','C15','D03','D06','D10'];
-let currentZone = 'A';
+const demoOccupied = [];
+let currentZone = 'ROL';
 let selectedSlot = '';
 let currentUser = null;
 let data = { active: null, history: [] };
@@ -46,12 +43,8 @@ function safe(text) {
 function formatDate(value) {
     return new Date(value).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
 }
-function slotId(zone, number) {
-    return zone + String(number).padStart(2, '0');
-}
-function zoneFree(zone) {
-    return slotsPerZone - occupiedSlots.filter(slot => slot.startsWith(zone)).length;
-}
+
+
 
 // NAVIGATION
 const navItems = document.querySelectorAll('.navAct');
@@ -73,64 +66,8 @@ window.addEventListener('hashchange', showPage);
 get('profileBtn').addEventListener('click', () => location.hash = 'settings');
 
 // DASHBOARD
-function renderSlots() {
-    if (selectedSlot && occupiedSlots.includes(selectedSlot)) selectedSlot = '';
-    get('zoneTabs').innerHTML = '';
-    zones.forEach(zone => {
-        const btn = document.createElement('button');
-        btn.className = 'zoneBtn' + (zone === currentZone ? ' activeZone' : '');
-        btn.textContent = 'Zone ' + zone;
-        btn.setAttribute('aria-pressed', zone === currentZone);
-        btn.onclick = () => { currentZone = zone; selectedSlot = ''; renderSlots(); };
-        get('zoneTabs').appendChild(btn);
-    });
-    get('zoneName').textContent = 'Zone ' + currentZone;
-    get('zoneAvailability').textContent = zoneFree(currentZone) + ' of ' + slotsPerZone + ' available';
-    get('parkingRows').innerHTML = '';
-    for (let row = 0; row < 3; row++) {
-        const parkingRow = document.createElement('div');
-        parkingRow.className = 'parkingRow';
-        for (let col = 1; col <= 8; col++) {
-            const id = slotId(currentZone, row * 8 + col);
-            const occupied = occupiedSlots.includes(id);
-            const btn = document.createElement('button');
-            btn.className = 'parkingSlot' + (occupied ? ' occupied' : '') + (selectedSlot === id ? ' selected' : '');
-            btn.disabled = occupied || !!data.active || !ready;
-            btn.setAttribute('aria-label', id + (occupied ? ' occupied' : ' available'));
-            btn.setAttribute('aria-pressed', selectedSlot === id);
-            if (occupied) btn.innerHTML = '<img src="img/car.svg" alt=""><small>' + id + '</small>';
-            else btn.textContent = id;
-            btn.onclick = () => { selectedSlot = id; renderSlots(); };
-            parkingRow.appendChild(btn);
-        }
-        get('parkingRows').appendChild(parkingRow);
-        if (row < 2) {
-            const road = document.createElement('div');
-            road.className = 'road'; road.textContent = 'DRIVEWAY';
-            get('parkingRows').appendChild(road);
-        }
-    }
-    const available = totalSlots - occupiedSlots.length;
-    get('slotAvailable').textContent = available;
-    get('slotTotal').textContent = totalSlots;
-    get('availableCount').textContent = available;
-    get('occupiedCount').textContent = occupiedSlots.length;
-    get('slotBarFill').innerHTML = '';
-    for (let i = 0; i < 24; i++) {
-        const bar = document.createElement('span');
-        // TODO JS-1: Calculate how many of the 24 bars should be filled.
-        // Add the 'filled' class only to bars that represent available spaces.
-        get('slotBarFill').appendChild(bar);
-    }
-    get('slotBarFill').setAttribute('aria-label', available + ' available spaces');
-    get('selectedSlot').textContent = selectedSlot || 'Select a slot';
-    get('bookBtn').disabled = !selectedSlot || !!data.active || !ready || busy;
-    get('bookingHint').textContent = !ready ? 'Loading parking data...' : data.active ? 'You already have an active ticket.' : 'Choose a free slot on the parking map.';
-}
-// TODO CAMPUS: Build the campus page, then render zone counts here.
-function renderCampus() {
-    // Try looping through zones and using zoneFree(zone).
-}
+// UNNECESARY
+
 
 // RESERVATION
 get('bookingForm').addEventListener('submit', async event => {
@@ -219,7 +156,7 @@ function showAuth() {
     get('authForm').reset(); message('appMessage', '');
 }
 function showApp(user, demo = false) {
-    currentUser = user; isDemo = demo; ready = demo; selectedSlot = ''; currentZone = 'A'; notices = [];
+    currentUser = user; isDemo = demo; ready = demo; selectedSlot = ''; currentZone = 'ROL'; notices = [];
     data = demo ? loadDemo() : { active: null, history: [] };
     occupiedSlots = demo ? demoOccupied.concat(data.active ? [data.active.slot] : []) : [];
     notificationsOn = localStorage.getItem('paradaNotices-' + user.uid) !== 'false';

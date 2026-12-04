@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="Design.css">
     <link rel="icon" href="img/logo.png">
     <script defer src="Data.js"></script>
+    <script defer src="Campus.js"></script>
     <!--<script type="module" src="Firebase.js"></script>-->
 </head>
 <body>
@@ -85,13 +86,12 @@
                     <h2 class="lotTitle">Campus parking</h2>
                     <p class="lotHint muted text-sm mt-1">Select an available space to get started.</p>
                     <span class="liveBadge"><span></span><span id="liveLabel">Demo</span></span>
-                    <div id="zoneTabs" class="grid grid-cols-4 gap-2 mb-3"></div>
+                    <div id="zoneTabs" class="lotInfo mb-3"></div>
                     <div class="parkingLot">
-                        <div class="lotHeader flex items-center justify-between gap-2"><span id="zoneName">Zone A</span><span id="zoneAvailability" class="muted text-xs"></span></div>
                         <div id="parkingRows"></div>
                         <div class="lotFooter"><span>← ENTRY</span><span>EXIT →</span></div>
                     </div>
-                    <div class="legend flex flex-wrap gap-4 mt-4 text-xs"><span><i class="legendFree"></i>Available</span><span><i class="legendOccupied"></i>Occupied</span><span><i class="legendSelected"></i>Selected</span></div>
+                    <div class="legend flex flex-wrap gap-4 mt-4 text-xs"><span><i class="legendFree"></i>Available</span><span><i class="legendOccupied"></i>Occupied</span><span><i class="legendSelected"></i>Selected</span><span><i class="legendPwd"></i>PWD only</span></div>
                 </div>
                 <div class="parkingSheet availabilitySummary">
                     <h2 class="overviewHeading">Parking overview</h2>
@@ -140,8 +140,31 @@
             
             <section id="campus" class="page" hidden>
                 <h1 class="text-3xl mt-6 mb-4">Campus</h1>
-
-                <p>Page under development.</p>
+                <p class="muted mb-4">Tap a pin to open that parking lot.</p>
+                <div class="campusMapWrap">
+                    <img src="img/mapcampus.png" alt="Campus map showing the parking lots">
+                    <button type="button" class="campusPin" data-lot="UM"   style="left:52.42%;top:87.51%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="LIB"  style="left:65.77%;top:55.62%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="CAS"  style="left:58.56%;top:50.27%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="ROL"  style="left:52.91%;top:40.03%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="ICON" style="left:63.31%;top:35.45%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="CED"  style="left:21.87%;top:59.58%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="ADM"  style="left:31.12%;top:56.01%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="CEIT" style="left:28.01%;top:52.68%"><span class="pinTip"></span></button>
+                    <button type="button" class="campusPin" data-lot="CDC"  style="left:22.77%;top:51.43%"><span class="pinTip"></span></button>
+                </div>
+                
+                <div class="lotList">
+                    <button type="button" data-lot="UM"><b>U-Mall</b><span class="lotFree"></span><small>Motorcycle only</small></button>
+                    <button type="button" data-lot="LIB"><b>Library</b><span class="lotFree"></span><small>CVSU staff only</small></button>
+                    <button type="button" data-lot="CAS"><b>CAS</b><span class="lotFree"></span></button>
+                    <button type="button" data-lot="ROL"><b>Rolle Hall</b><span class="lotFree"></span></button>
+                    <button type="button" data-lot="ICON"><b>ICON</b><span class="lotFree"></span></button>
+                    <button type="button" data-lot="CED"><b>CED</b><span class="lotFree"></span></button>
+                    <button type="button" data-lot="ADM"><b>Administration</b><span class="lotFree"></span><small>CVSU staff only</small></button>
+                    <button type="button" data-lot="CEIT"><b>CEIT</b><span class="lotFree"></span></button>
+                    <button type="button" data-lot="CDC"><b>CHILD Dev</b><span class="lotFree"></span></button>
+                </div>
             </section>
 
             <section id="ticket" class="page" hidden>
@@ -150,7 +173,7 @@
                     <h1>Ticket</h1>
                     <p class="muted">View or manage your current reservation.</p>
                 </div>
-                <p id="ticketContent" class="parkingSheet">No active ticket.</p>
+                <div id="ticketContent" class="parkingSheet">No active ticket.</div>
             </section>
 
             <section id="history" class="page" hidden>

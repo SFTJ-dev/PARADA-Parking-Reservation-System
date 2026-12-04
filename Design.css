@@ -780,3 +780,146 @@ select {
 #slotBarFill {
   grid-column: 1 / -1;
 }
+
+
+/* MAP AND PINS */
+
+.campusMapWrap {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+ 
+.campusMapWrap > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+ 
+.campusPin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: none;
+  border: 0;
+  padding: 0;
+  line-height: 0;
+}
+ 
+.campusPin::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 36px;
+  background: url("img/pin.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #0006);
+  transform-origin: 50% 100%;
+  transition: transform 0.15s;
+}
+ 
+.campusPin:hover,
+.campusPin:focus-visible {
+  z-index: 5;
+}
+ 
+.campusPin:hover::before,
+.campusPin:focus-visible::before {
+  transform: scale(1.25);
+}
+ 
+.pinTip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  background: white;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #0004;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+ 
+.campusPin:hover .pinTip,
+.campusPin:focus-visible .pinTip {
+  opacity: 1;
+}
+ 
+.lotList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+ 
+.lotList button {
+  display: grid;
+  text-align: left;
+  gap: 2px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+ 
+.lotList button:hover {
+  background: #fff4d4;
+}
+ 
+.lotList small {
+  color: var(--muted);
+  font-size: 11px;
+}
+ 
+.lotInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+ 
+.lotInfo .secondaryAction {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+ 
+.lotBadge {
+  display: inline-block;
+  background: #fff1c9;
+  color: #66551e;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+ 
+/* PWD slots */
+.parkingSlot.pwd {
+  background: var(--yellow);
+  color: #3b2f08;
+  font-weight: 700;
+}
+ 
+.parkingSlot.pwd:hover:not(:disabled) {
+  background: #f3cd68;
+}
+ 
+.parkingSlot .pwdTag {
+  position: absolute;
+  bottom: 4px;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: #5a4410;
+}
+ 
+.legendPwd {
+  background: var(--yellow);
+}
