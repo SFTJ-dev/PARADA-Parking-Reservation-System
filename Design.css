@@ -927,3 +927,271 @@ select {
 .legendPwd {
   background: var(--yellow);
 }
+
+
+/* TICKET, HISTORY, SETTINGS, NOTIFICATIONS */
+
+.emptyState {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 6px 2px;
+}
+
+.ticketCard {
+  max-width: 560px;
+}
+
+.ticketTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ticketTop h2 {
+  font-size: 34px;
+  letter-spacing: -1.2px;
+  margin: 4px 0 0;
+}
+
+.ticketDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ticketDetails > div {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.ticketDetails dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ticketDetails dd {
+  font-weight: 600;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.timeLeft {
+  margin: 16px 2px 0;
+  font-weight: 600;
+}
+
+.ticketActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.statusBadge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.st-active { background: #dcebd6; color: #2f5a35; }
+.st-completed { background: #e3e6e1; color: #444c46; }
+.st-cancelled { background: #f2d5d0; color: #862f29; }
+.st-expired { background: #fff1c9; color: #66551e; }
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.historyTable {
+  width: 100%;
+  min-width: 560px;
+}
+
+.historyTable th,
+.historyTable td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.historyTable th {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.historyTable td small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.toggleRow input {
+  margin-top: 3px;
+}
+
+.toggleRow small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.notifHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+#notifList {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.notice small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.notice.unread {
+  border-left: 3px solid var(--yellow);
+  padding-left: 9px;
+}
+
+@media (max-width: 480px) {
+  .ticketDetails {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* DARK MODE
+   WHY it's one block at the end: the original colors are hardcoded all over this file, so instead of
+   rewriting every rule, dark mode swaps the shared variables (--bg, --panel, --white, --ink, --muted,
+   --line) and then overrides only the rules that use fixed hex colors. Later you can move those
+   hex values into variables and delete most of this block. */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121513;
+  --panel: #1c211e;
+  --white: #262c28;
+  --ink: #e8ece7;
+  --muted: #9ba59d;
+  --line: #36403a;
+}
+
+/* big surfaces */
+html[data-theme="dark"] .siteNav,
+html[data-theme="dark"] .notifPanel,
+html[data-theme="dark"] .parkingSheet,
+html[data-theme="dark"] .accountAccess,
+html[data-theme="dark"] .authArt {
+  background: var(--panel);
+}
+
+/* things that sit on top of a surface */
+html[data-theme="dark"] .notificationBell,
+html[data-theme="dark"] .dateBadge,
+html[data-theme="dark"] .liveBadge,
+html[data-theme="dark"] .zoneTotals,
+html[data-theme="dark"] .selectedInfo,
+html[data-theme="dark"] .activeReservation,
+html[data-theme="dark"] .authParking,
+html[data-theme="dark"] .parkingSlot,
+html[data-theme="dark"] input:not([type="checkbox"]),
+html[data-theme="dark"] select {
+  background: var(--white);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .parkingRow,
+html[data-theme="dark"] .parkingSlot,
+html[data-theme="dark"] .secondaryAction,
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .notifPanel,
+html[data-theme="dark"] .authParking div {
+  border-color: var(--line);
+}
+
+/* text */
+html[data-theme="dark"] .navAct,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .legend span,
+html[data-theme="dark"] .dateBadge,
+html[data-theme="dark"] .parkingSlot,
+html[data-theme="dark"] .demoBtn {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .navAct.activeNav {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .formMessage { color: #f19b93; }
+html[data-theme="dark"] .formMessage.success { color: #86d197; }
+html[data-theme="dark"] .textLink { color: #e6c36a; }
+
+/* hover states */
+html[data-theme="dark"] .navAct:hover,
+html[data-theme="dark"] .secondaryAction:hover,
+html[data-theme="dark"] .lotList button:hover {
+  background: #313a34;
+}
+
+html[data-theme="dark"] .parkingSlot:hover:not(:disabled) {
+  background: #3a3320;
+}
+
+/* keep the PWD slots yellow (the rules above would otherwise paint them dark) */
+html[data-theme="dark"] .parkingSlot.pwd {
+  background: var(--yellow);
+  color: #3b2f08;
+}
+
+html[data-theme="dark"] .parkingSlot.pwd:hover:not(:disabled) {
+  background: #f3cd68;
+}
+
+html[data-theme="dark"] .parkingSlot.selected,
+html[data-theme="dark"] :is(button, a, input, select):focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* small fixes */
+html[data-theme="dark"] .pinTip { background: var(--white); }
+html[data-theme="dark"] .avatar { color: #202523; border-color: var(--panel); }
+
+@media (max-width: 700px) {
+  html[data-theme="dark"] .navLinks {
+    background: var(--panel);
+    border-top-color: var(--line);
+  }
+}
