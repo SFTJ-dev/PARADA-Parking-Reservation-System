@@ -29,6 +29,7 @@ function zoneFree(id) {
 function openLot(id) {
     currentZone = id;
     selectedSlot = '';
+    get('vehicle').value = prefs.vehicle; // WHY: undo U-Mall's forced Motorcycle; renderSlots re-applies it if needed
     if (location.hash !== '#dashboard') location.hash = 'dashboard';
     renderSlots();
 }
@@ -123,4 +124,3 @@ function renderSlots() {
     }
     get('bookingHint').textContent = hint;
 }
- 
