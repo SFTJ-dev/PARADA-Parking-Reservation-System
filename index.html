@@ -7,6 +7,16 @@
     <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="Design.css">
     <link rel="icon" href="img/logo.png">
+    <script>
+        // Applies the saved theme before the page paints. Data.js keeps it updated afterwards.
+        (function () {
+            try {
+                var choice = localStorage.getItem('paradaTheme') || 'system';
+                var dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            } catch (err) {}
+        })();
+    </script>
     <script defer src="Data.js"></script>
     <script defer src="Campus.js"></script>
     <!--<script type="module" src="Firebase.js"></script>-->
@@ -63,7 +73,10 @@
                 <button id="notifBtn" class="notificationBell relative" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="notifDot" class="notifDot" hidden></span></button>
                 <button id="profileBtn" class="profile flex items-center gap-2" aria-label="Open settings"><span id="avatar" class="avatar">P</span><span class="profileText text-left"><b id="headerName">Guest</b><small id="headerRole">Parking user</small></span></button>
                 <div id="notifPanel" class="notifPanel" hidden>
-                    <h3 class="font-semibold mb-3">Notifications</h3>
+                    <div class="notifHeader">
+                        <h3 class="font-semibold">Notifications</h3>
+                        <button id="clearNotices" class="textLink text-xs" type="button" hidden>Clear all</button>
+                    </div>
                     <div id="notifList"></div>
                 </div>
             </div>
@@ -185,8 +198,7 @@
                     <h1>History</h1>
                     <p class="muted">Review your past reservations.</p>
                 </div>
-
-                <p>Page under development.</p>
+                <div id="historyContent" class="parkingSheet"></div>
             </section>
 
             <section id="settings" class="page" hidden>
@@ -195,8 +207,64 @@
                     <h1>Settings</h1>
                     <p class="muted">Manage your account and preferences.</p>
                 </div>
-
-                <p>Page under development.</p>
+                <div class="settingsGrid">
+                    <div class="parkingSheet">
+                        <h2>Account</h2>
+                        <label class="mt-4">Display name
+                            <input id="setName" maxlength="60" autocomplete="name">
+                        </label>
+                        <p id="setNameHint" class="muted text-xs mt-2"></p>
+                        <p class="muted text-sm mt-4">Email: <b id="setEmail"></b></p>
+                        <button id="saveName" class="secondaryAction mt-4" type="button">Save name</button>
+                        <p id="setNameMsg" class="formMessage" role="status"></p>
+                    </div>
+                    <div class="parkingSheet">
+                        <h2>Appearance</h2>
+                        <label class="mt-4">Theme
+                            <select id="setTheme">
+                                <option value="system">Match my device</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="parkingSheet">
+                        <h2>Notifications</h2>
+                        <label class="toggleRow mt-4">
+                            <input id="setNotif" type="checkbox">
+                            <span>Show notifications<small>Reservation confirmations, cancellations and exit reminders.</small></span>
+                        </label>
+                    </div>
+                    <div class="parkingSheet">
+                        <h2>Booking defaults</h2>
+                        <p class="muted text-sm mt-1">Pre-fills the reservation form.</p>
+                        <label class="mt-4">Plate number
+                            <input id="setPlate" maxlength="12" placeholder="ABC 1234" autocomplete="off">
+                        </label>
+                        <label class="mt-4">Vehicle
+                            <select id="setVehicle"><option>Car</option><option>Motorcycle</option></select>
+                        </label>
+                        <label class="mt-4">Parking duration
+                            <select id="setDuration">
+                                <option value="30">30 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="120">2 hours</option>
+                                <option value="180">3 hours</option>
+                                <option value="240">4 hours</option>
+                            </select>
+                        </label>
+                        <p id="setPrefsMsg" class="formMessage" role="status"></p>
+                    </div>
+                    <div id="dataCard" class="parkingSheet">
+                        <h2>Demo data</h2>
+                        <p class="muted text-sm mt-1">Stored only in this browser.</p>
+                        <div class="ticketActions">
+                            <button id="clearHistory" class="secondaryAction" type="button">Clear history</button>
+                            <button id="resetDemo" class="dangerBtn" type="button">Reset demo</button>
+                        </div>
+                        <p id="dataMsg" class="formMessage" role="status"></p>
+                    </div>
+                </div>
             </section>
         </main>
         <footer class="footer flex flex-wrap justify-between gap-2"><span>PARADA · Campus parking system</span><span>Student prototype</span></footer>
