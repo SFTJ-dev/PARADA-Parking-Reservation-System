@@ -1184,6 +1184,20 @@ html[data-theme="dark"] .parkingSlot.selected,
 html[data-theme="dark"] :is(button, a, input, select):focus-visible {
   outline-color: var(--yellow);
 }
+/* Demo Banner */
+
+html[data-theme="dark"] .demoBanner {
+  background: #3a3320;
+  color: #e6c36a;
+}
+
+/* status */
+html[data-theme="dark"] .lotBadge,
+html[data-theme="dark"] .st-expired {
+  background: #3a3320;
+  color: #e6c36a;
+}
+
 
 /* small fixes */
 html[data-theme="dark"] .pinTip { background: var(--white); }
